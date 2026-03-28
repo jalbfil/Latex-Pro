@@ -1,0 +1,36 @@
+\section{Resultados}
+
+Los resultados deben presentarse de manera clara. Evite las líneas verticales en las tablas; use el paquete \texttt{booktabs} para un acabado profesional.
+
+\begin{table}[H]
+\centering
+\caption{Comparación de métricas de rendimiento.}
+\label{tab:resultados}
+\begin{tabular}{lrrr}
+\toprule
+ & \multicolumn{3}{c}{Métricas} \\
+\cmidrule(r){2-4}
+Algoritmo & Tiempo (s) & Memoria (MB) & Precisión (\%) \\
+\midrule
+Método A & 12.5 & 256 & 95.4 \\
+Método B & 8.2  & 512 & 92.1 \\
+Método C & 15.0 & 128 & 98.7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Además, aquí se muestra un espacio reservado para una figura externa:
+
+\begin{figure}[H]
+\centering
+% Descomentar la siguiente línea cuando se tenga la imagen
+% \includegraphics[width=0.7\textwidth]{figures/plots/mi_grafico.png}
+\fbox{
+    \begin{minipage}[c][5cm]{0.7\textwidth}
+    \centering
+    \textbf{AQUÍ VA SU GRÁFICO (PNG/JPG/PDF)} \\
+    Guardar en: \texttt{figures/plots/}
+    \end{minipage}
+}
+\caption{Placeholder para gráfico de resultados.}
+\end{figure}

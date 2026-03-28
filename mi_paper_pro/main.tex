@@ -1,0 +1,128 @@
+\documentclass[10pt, a4paper, oneside]{article}
+
+% --- PAQUETES DE IDIOMA Y CODIFICACIÓN ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{csquotes} 
+\usepackage[spanish, es-tabla]{babel}
+
+% --- FUENTES Y TIPOGRAFÍA ---
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{mathptmx} % Times compatible replacement
+\usepackage[scaled=0.90]{helvet}
+\usepackage[scaled=0.85]{beramono}
+% \usepackage{microtype} % Desactivado por precaución
+\usepackage{setspace}
+\setstretch{1.15}
+
+% --- DISEÑO DE PÁGINA ---
+\usepackage{geometry}
+\geometry{top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm, headheight=25pt, footskip=30pt}
+\raggedbottom
+
+% --- COLORES ---
+\usepackage{xcolor}
+\definecolor{PrimaryBlue}{RGB}{25, 55, 95}
+\definecolor{AccentGold}{RGB}{180, 145, 70}
+\definecolor{TechBlack}{RGB}{35, 35, 40}
+\definecolor{LightBackground}{RGB}{248, 249, 252}
+\definecolor{MidGray}{RGB}{120, 125, 135}
+\colorlet{SteelBlue}{PrimaryBlue}
+\colorlet{LightSteel}{LightBackground}
+\colorlet{AlertOrange}{red!70!black}
+
+% --- CABECERAS ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{MidGray}\textsc{Título del Proyecto}}
+\fancyhead[R]{\sffamily\footnotesize\color{MidGray}\thepage}
+\fancyfoot[C]{\sffamily\tiny\color{MidGray}\textit{Universidad Internacional de La Rioja (UNIR)}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{PrimaryBlue!40}\leaders\hrule height \headrulewidth\hfill}}
+
+% --- FORMATO DE TÍTULOS ---
+\usepackage{titlesec}
+\titleformat{\section}{\sffamily\Large\bfseries\color{PrimaryBlue}}{\colorbox{PrimaryBlue}{\textcolor{white}{\,\thesection\,}}}{0.8em}{}
+\titleformat{name=\section, numberless}{\sffamily\Large\bfseries\color{PrimaryBlue}}{}{0em}{}
+\titleformat{\subsection}{\sffamily\large\bfseries\color{PrimaryBlue!85}}{\thesubsection}{0.6em}{}
+
+% --- GRÁFICOS Y FIGURAS ---
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\captionsetup{font={small,sf}, labelfont={bf,color=PrimaryBlue}, format=hang}
+\captionsetup[figure]{name={Figura}}
+
+% --- DIAGRAMAS (TIKZ) ---
+\usepackage{tikz}
+\usetikzlibrary{shapes, arrows.meta, positioning, shadows, babel}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+% --- BIBLIOGRAFÍA ---
+\usepackage[backend=biber, style=ieee]{biblatex}
+\addbibresource{references.bib}
+
+% --- LISTAS ---
+\usepackage{enumitem}
+\setlist{nosep, leftmargin=1.5em}
+\setlist[itemize,1]{label=\textcolor{PrimaryBlue}{\textbullet}}
+
+% --- HIPERVÍNCULOS ---
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=TechBlack, citecolor=PrimaryBlue, urlcolor=PrimaryBlue}
+
+% --- Estilos para TikZ (Diagramas de Flujo) ---
+\tikzset{
+    startstop/.style={rectangle, rounded corners, minimum width=3cm, minimum height=1cm, text centered, draw=black, fill=red!30},
+    io/.style={trapezium, trapezium left angle=70, trapezium right angle=110, minimum width=3cm, minimum height=1cm, text centered, draw=black, fill=blue!30},
+    process/.style={rectangle, minimum width=3cm, minimum height=1cm, text centered, draw=black, fill=orange!30},
+    decision/.style={diamond, minimum width=3cm, minimum height=1cm, text centered, draw=black, fill=green!30},
+    arrow/.style={thick,->,>=stealth}
+}
+
+\begin{document}
+
+% PORTADA
+\begin{titlepage}
+    \newgeometry{top=2cm, bottom=2cm, left=2.5cm, right=2.5cm}
+    \centering
+    {\color{PrimaryBlue}\rule{\textwidth}{2pt}} \vspace{0.3cm}
+    {\sffamily\small\color{MidGray}\textsc{Universidad Internacional de La Rioja (UNIR)} \par}
+    \vspace{0.5cm}
+    {\sffamily\bfseries\color{MidGray} Máster Universitario en Inteligencia Artificial \par}
+    \vspace{2.5cm}
+    {\sffamily\Large\color{MidGray}\textsc{Trabajo Académico} \par} \vspace{0.8cm}
+    {\sffamily\Huge\bfseries\color{PrimaryBlue} Título del Proyecto Profesional \par}
+    \vfill
+    {\large\bfseries\color{PrimaryBlue} Nombre\_1 Apellido\_1 \par}
+    \vspace{0.3cm}
+    {\large\bfseries\color{PrimaryBlue} Nombre\_2 Apellido\_2 \par}
+    \vspace{0.3cm}
+    {\large\bfseries\color{PrimaryBlue} Nombre\_3 Apellido\_3 \par}
+    \vspace{1.5cm}
+    {\color{PrimaryBlue}\rule{\textwidth}{2pt}}
+    \restoregeometry
+\end{titlepage}
+
+% ÍNDICE
+\newpage
+{\sffamily \tableofcontents }
+\newpage
+
+% CAPÍTULOS
+\input{chapters/00_abstract}
+\input{chapters/01_intro}
+\input{chapters/02_metodologia}
+\input{chapters/03_resultados}
+\input{chapters/04_discusion}
+
+% BIBLIOGRAFÍA
+\newpage
+\printbibliography[heading=bibnumbered, title={Referencias Bibliográficas}]
+
+\end{document}
